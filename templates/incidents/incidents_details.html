@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Report #{{ report.pk }} | Sumbong{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Report #{{ report.pk }}: {{ report.title }}</h4>
+                <span class="badge bg-secondary">{{ report.get_status_display }}</span>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small mb-2">
+                    <strong>Category:</strong> {{ report.category.name }} •
+                    <strong>Urgency:</strong> {{ report.get_urgency_display }} •
+                    <strong>Location:</strong> {{ report.location }}
+                </p>
+                <p class="text-muted small">
+                    <strong>Incident Time:</strong> {{ report.incident_datetime }} •
+                    <strong>Reporter:</strong>
+                    {% if report.is_anonymous and not is_owner and user.role_code != "ADMIN" %}
+                        Anonymous
+                    {% else %}
+                        {{ report.reporter.get_full_name|default:report.reporter.username }}
+                    {% endif %}
+                </p>
+                <hr>
+                <h6>Narrative</h6>
+                <p>{{ report.narrative|linebreaksbr }}</p>
+
+                {% if report.attachments.all %}
+                    <hr>
+                    <h6>Evidence Attachments</h6>
+                    <ul class="list-unstyled mb-0">
+                        {% for att in report.attachments.all %}
+                            <li><a href="{{ att.file.url }}" target="_blank">{{ att.file.name }}</a></li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                {% if report.staff_notes %}
+                    <hr>
+                    <h6>Response / Review Notes</h6>
+                    <div class="alert alert-light border mb-0">{{ report.staff_notes|linebreaksbr }}</div>
+                {% endif %}
+
+                <div class="mt-4 d-flex gap-2">
+                    <a href="{% url 'incident_list' %}" class="btn btn-outline-secondary">Back to List</a>
+                    {% if can_edit_own %}
+                        <a href="{% url 'incident_update' report.pk %}" class="btn btn-outline-primary">Edit Report</a>
+                    {% endif %}
+                    {% if can_delete_own or user.role_code == "ADMIN" %}
+                        <a href="{% url 'incident_delete' report.pk %}" class="btn btn-outline-danger">Delete Report</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if is_reviewer %}
+        <div class="col-lg-5">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Staff Review & Status Update</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        {% for field in review_form %}
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+                                {% for error in field.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                        <button type="submit" class="btn btn-primary-custom w-100">Update Report</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
