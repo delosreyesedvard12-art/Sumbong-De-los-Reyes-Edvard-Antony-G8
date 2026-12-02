@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Page not found | Sumbong{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-4">403</h1>
+    <p class="lead">You don't have permission to view this page.</p>
+    <a href="{% url 'dashboard_redirect' %}" class="btn btn-primary-custom">Back to dashboard</a>
+</div>
+{% endblock %}
