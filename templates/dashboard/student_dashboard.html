@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard | Sumbong{% endblock %}
+{% block content %}
+<h3 class="mb-1">Welcome, {{ user.get_full_name|default:user.username }}</h3>
+<p class="text-muted">Student Dashboard</p>
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card h-100"><div class="card-body">
+            <h5>File a new report</h5>
+            <p class="text-muted">Report bullying, harassment, safety hazards, or other campus incidents.</p>
+            <a href="{% url 'incident_create' %}" class="btn btn-primary-custom">File New Report</a>
+        </div></div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100"><div class="card-body">
+            <h5>My reports</h5>
+            <p class="text-muted">Track the status of the reports you have filed.</p>
+            <a href="{% url 'incident_list' %}" class="btn btn-outline-primary">View My Reports</a>
+        </div></div>
+    </div>
+</div>
+{% endblock %}

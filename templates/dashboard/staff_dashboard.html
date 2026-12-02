@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Faculty / Staff Dashboard | Sumbong{% endblock %}
+{% block content %}
+<h3 class="mb-1">Welcome, {{ user.get_full_name|default:user.username }}</h3>
+<p class="text-muted">Faculty / Staff Dashboard</p>
+<div class="card"><div class="card-body">
+    <h5>Incident review queue</h5>
+    <p class="text-muted">Review, update, and resolve submitted incident reports.</p>
+    <a href="{% url 'incident_list' %}" class="btn btn-primary-custom">Open Review Queue</a>
+</div></div>
+{% endblock %}
