@@ -1,5 +1,7 @@
 import os
 from django import forms
+from django.utils import timezone
+from accounts.models import CustomUser
 from .models import EvidenceAttachment, IncidentCategory, IncidentReport
 
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".pdf"}
@@ -39,6 +41,18 @@ class IncidentReportForm(forms.ModelForm):
             elif "class" not in field.widget.attrs:
                 field.widget.attrs["class"] = "form-control"
 
+    def clean_title(self):
+        title = (self.cleaned_data.get("title") or "").strip()
+        if len(title) < 5:
+            raise forms.ValidationError("Title must be at least 5 characters.")
+        return title
+
+    def clean_incident_datetime(self):
+        dt = self.cleaned_data.get("incident_datetime")
+        if dt and dt > timezone.now():
+            raise forms.ValidationError("The incident date and time cannot be in the future.")
+        return dt
+
     def clean_narrative(self):
         narrative = (self.cleaned_data.get("narrative") or "").strip()
         if len(narrative) < 20:
@@ -59,6 +73,13 @@ class IncidentReportForm(forms.ModelForm):
             )
         if uploaded_file.size > MAX_FILE_SIZE_BYTES:
             raise forms.ValidationError("File size must not exceed 10 MB.")
+        if ext in {".jpg", ".jpeg", ".png"}:
+            from PIL import Image
+            try:
+                Image.open(uploaded_file).verify()
+            except Exception:
+                raise forms.ValidationError("The uploaded image is corrupted or not a valid image.")
+            uploaded_file.seek(0)
         return uploaded_file
 
 
@@ -72,6 +93,14 @@ class IncidentStaffReviewForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields["assigned_staff"].queryset = CustomUser.objects.filter(
+            is_active=True,
+            role_code__in=[
+                CustomUser.Role.FACULTY,
+                CustomUser.Role.SECURITY,
+                CustomUser.Role.ADMIN,
+            ],
+        )
         for field in self.fields.values():
             if "class" not in field.widget.attrs:
                 field.widget.attrs["class"] = "form-control"
