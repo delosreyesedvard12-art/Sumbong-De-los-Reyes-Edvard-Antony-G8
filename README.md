@@ -16,3 +16,51 @@ Sumbong: A Safe and Secure Way to Report School Incidents
 ​Database: PostgreSQL (Supabase)
 ​Frontend: Django Templates, Bootstrap 5 (CDN)
 ​Media / File Handling: Django FileField (Pillow for image handling)
+
+
+## Setup Steps
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/delosreyesedvard12-art/Sumbong-De-los-Reyes-Edvard-Antony-G8.git
+   cd Sumbong-De-los-Reyes-Edvard-Antony-G8
+   ```
+
+2. **Create and activate a virtual environment**
+   ```bash
+   python -m venv venv
+   # Windows (Command Prompt/PowerShell):
+   venv\Scripts\activate
+   # Windows (Git Bash):
+   source venv/Scripts/activate
+   # macOS/Linux:
+   source venv/bin/activate
+   ```
+
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   npm install
+   ```
+
+4. **Configure environment variables**
+   Copy `.env.example` to `.env` and fill in your own values (Django secret key and your Supabase PostgreSQL credentials).
+   ```bash
+   cp .env.example .env
+   ```
+
+5. **Run database migrations**
+   ```bash
+   python manage.py migrate
+   ```
+
+6. **Create a superuser (optional)**
+   ```bash
+   python manage.py createsuperuser
+   ```
+
+7. **Start the development server**
+   ```bash
+   python manage.py runserver
+   ```
+   Open http://127.0.0.1:8000/ in your browser.
