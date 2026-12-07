@@ -3,3 +3,5 @@ dj-database-url
 Pillow
 psycopg[binary]
 python-dotenv
+gunicorn
+whitenoise
