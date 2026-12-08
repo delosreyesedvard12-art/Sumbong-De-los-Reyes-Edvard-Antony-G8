@@ -85,8 +85,9 @@ The free instance sleeps when unused, so the first load can take up to a minute.
 |---|---|---|
 | System Administrator | Admin1 | EDLR1223 |
 | Student | Edvard_Antony | EDLR1221 |
-| Faculty / Staff | Hynes | EDLR1224 |
+| Faculty / Staff | Hynes | EDLR1224|
 | Security Personnel | Guard1 | EDLR1225 |
+
 
 ### Deployment Steps
 
