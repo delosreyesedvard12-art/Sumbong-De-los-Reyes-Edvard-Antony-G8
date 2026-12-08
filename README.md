@@ -73,6 +73,14 @@ Activate your virtual environment and make sure `.env` is configured, then run:
 python manage.py test
 ```
 
+## Running the Tests
+
+Activate your virtual environment and make sure `.env` is configured, then run:
+
+```bash
+python manage.py test
+```
+
 ## Deployment
 
 **Deployment Link:** https://sumbong.onrender.com
@@ -83,10 +91,10 @@ The free instance sleeps when unused, so the first load can take up to a minute.
 
 | Role | Username | Password |
 |---|---|---|
-| System Administrator | Admin1 | EDLR1223 |
-| Student | Edvard_Antony | EDLR1221 |
-| Faculty / Staff | Hynes | EDLR1224 |
-| Security Personnel | Guard1 | EDLR1225 |
+| System Administrator | Admin1 | <password> |
+| Student | Edvard_Antony | <password> |
+| Faculty / Staff | Hynes | <password> |
+| Security Personnel | Guard1 | <password> |
 
 ### Deployment Steps
 
