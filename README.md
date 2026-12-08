@@ -64,3 +64,36 @@ Sumbong: A Safe and Secure Way to Report School Incidents
    python manage.py runserver
    ```
    Open http://127.0.0.1:8000/ in your browser.
+
+## Running the Tests
+
+Activate your virtual environment and make sure `.env` is configured, then run:
+
+```bash
+python manage.py test
+```
+
+## Deployment
+
+**Deployment Link:** https://sumbong.onrender.com
+
+The free instance sleeps when unused, so the first load can take up to a minute.
+
+### Test Accounts
+
+| Role | Username | Password |
+|---|---|---|
+| System Administrator | Admin1 | <password> |
+| Student | Edvard_Antony | <password> |
+| Faculty / Staff | Hynes | <password> |
+| Security Personnel | Guard1 | <password> |
+
+### Deployment Steps
+
+1. Merged `develop` into `main` (Render deploys from `main`).
+2. Created a PostgreSQL database on Supabase and copied its session pooler connection string.
+3. In Render, created a Web Service from the GitHub repo, branch `main`, Python 3, Free instance.
+4. Set the build command: `pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate`
+5. Set the start command: `gunicorn sumbong_project.wsgi:application`
+6. Added the environment variables `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS` (with `https://`) and `DATABASE_URL`.
+7. Deployed, opened the site over HTTPS, and tested login, the incident feature and the custom 404 page.
