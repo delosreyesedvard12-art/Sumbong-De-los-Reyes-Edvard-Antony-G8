@@ -75,7 +75,7 @@ python manage.py test
 
 ## Deployment
 
-**Deployment Link:** https://sumbong.onrender.com
+**Deployment Link:** https://sumbong-de-los-reyes-edvard-antony-g8.onrender.com
 
 The free instance sleeps when unused, so the first load can take up to a minute.
 
